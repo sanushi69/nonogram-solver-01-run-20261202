@@ -398,9 +398,11 @@ class Solver {
 
   solve() {
     // Deterministic work budget by puzzle size: nodes (propagate calls).
-    // Sized so the whole 10-puzzle set runs in ~30 s on practice, leaving
-    // ~2x margin under the 60 s wall for a harder set / slower machine.
-    this.budget = 1500 + 12 * this.n;
+    // Sized so the whole 10-puzzle set runs in ~24 s on practice, leaving
+    // margin under the 60 s wall for a harder set / slower machine. The cap
+    // bounds the four 60-70 puzzles (which need far more nodes than any
+    // affordable budget) while medium puzzles keep their full scaled budget.
+    this.budget = Math.min(1500 + 12 * this.n, 42000);
     this.nodes = 0;
     this.overBudget = false;
     const grid = new Uint8Array(this.n);
